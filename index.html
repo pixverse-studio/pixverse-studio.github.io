@@ -32,7 +32,7 @@ nav .links a:hover{color:var(--ink)}
 section{padding:46px 0}
 h2{font-size:28px;margin:0 0 6px}
 .sub{color:var(--muted);margin:0 0 24px}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
 .svc .ico{font-size:28px}
 .svc h3{margin:0;font-size:19px}
@@ -68,6 +68,7 @@ h2{font-size:28px;margin:0 0 6px}
 .contact{background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(139,92,246,.18));border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .contact h2{margin:0}
 footer{color:var(--muted);font-size:13px;padding:26px 0 40px;text-align:center}
+@media (max-width:1150px){.services{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.services,.work,.how,.promise{grid-template-columns:1fr}nav .links{display:none}.games{grid-template-columns:1fr 1fr 1fr}}
 @media (max-width:520px){.games{grid-template-columns:1fr}.mock{aspect-ratio:auto}}
 </style>
@@ -96,13 +97,16 @@ footer{color:var(--muted);font-size:13px;padding:26px 0 40px;text-align:center}
  <div class="services">
   <div class="svc"><div class="ico">🌐</div><h3>เว็บไซต์ธุรกิจ / Landing page</h3>
    <ul><li>รองรับมือถือ 2 ภาษา ไทย/อังกฤษ</li><li>ระบบหลังบ้านที่แก้ข้อมูลเองได้</li><li>ฟอร์มติดต่อ ปุ่ม LINE / WhatsApp</li><li>SEO พื้นฐาน, Google Analytics</li></ul>
-   <div class="price">เริ่มต้น <b>฿2,500</b></div></div>
+   <div class="price">เริ่มต้น <b>฿1,500</b></div></div>
+  <div class="svc"><div class="ico">📊</div><h3>Excel / Google Sheets / PDF</h3>
+   <ul><li>แปลง PDF เป็น Excel หรือ Word</li><li>สูตร ตารางสรุป แดชบอร์ด</li><li>ระบบสต๊อก บัญชีรับ-จ่าย หลายสาขา</li><li>ล้างข้อมูลซ้ำ จัดรูปแบบให้ใช้งานได้</li></ul>
+   <div class="price">เริ่มต้น <b>฿250</b></div></div>
   <div class="svc"><div class="ico">⚙️</div><h3>ระบบอัตโนมัติ & บอท</h3>
-   <ul><li>Google Sheets / Apps Script</li><li>บอท LINE / Telegram บันทึกข้อมูลลงชีต</li><li>สคริปต์ Python จัดการ Excel, CSV, PDF</li><li>ลดงานกรอกข้อมูลซ้ำๆ</li></ul>
-   <div class="price">เริ่มต้น <b>฿1,000</b></div></div>
+   <ul><li>Apps Script แจ้งเตือนอัตโนมัติ</li><li>บอท LINE / Telegram บันทึกข้อมูลลงชีต</li><li>สคริปต์ Python ทำงานซ้ำๆ แทนคน</li><li>เชื่อมฟอร์ม ชีต และแชตเข้าด้วยกัน</li></ul>
+   <div class="price">เริ่มต้น <b>฿1,500</b></div></div>
   <div class="svc"><div class="ico">🎮</div><h3>สคริปต์เกม Roblox (Luau)</h3>
    <ul><li>ระบบเงิน ร้านค้า กาชา/สุ่ม</li><li>เซฟข้อมูลผู้เล่น (DataStore)</li><li>UI ใช้ได้ทั้งคอมและมือถือ</li><li>แก้บั๊ก และกันโกงฝั่งเซิร์ฟเวอร์</li></ul>
-   <div class="price">เริ่มต้น <b>฿1,500</b></div></div>
+   <div class="price">เริ่มต้น <b>฿1,000</b></div></div>
  </div>
 </div></section>
 
@@ -132,10 +136,17 @@ footer{color:var(--muted);font-size:13px;padding:26px 0 40px;text-align:center}
    <p>สคริปต์ Python จัดรูปแบบชื่อ อีเมล และเบอร์โทร รวมรายชื่อที่ซ้ำกัน แล้วออกรายงาน Excel ที่ไฮไลต์แถวที่มีปัญหา มีชุดทดสอบอัตโนมัติ</p>
    <div class="tags"><span>Python</span><span>openpyxl</span><span>Data cleaning</span></div></div></div>
 
-  <div class="item"><img src="pdf-excel.jpg" alt="PDF to Excel" loading="lazy"><div class="body">
-   <h3>แปลง PDF เป็น Excel (statement, ใบแจ้งหนี้, ตาราง)</h3>
-   <p>ดึงตารางจาก PDF ทุกแถว คำนวณยอดคงเหลือซ้ำเพื่อจับข้อผิดพลาด แล้วส่งไฟล์ Excel ที่พร้อมใช้ พร้อมสคริปต์ที่นำไปใช้ซ้ำได้</p>
-   <div class="tags"><span>Python</span><span>pdfplumber</span><span>pandas</span></div></div></div>
+  <div class="item"><img src="pdf-excel.jpg" alt="แปลง PDF statement เป็น Excel" loading="lazy"><div class="body">
+   <h3>แปลง PDF statement เป็น Excel พร้อมตรวจยอด</h3>
+   <p>ดึงรายการเดินบัญชีจาก PDF หลายหน้าครบทุกแถว รองรับภาษาไทย แยกหมวดรายรับ-รายจ่ายอัตโนมัติ และคำนวณยอดคงเหลือซ้ำทุกบรรทัดเพื่อจับข้อผิดพลาด (ตัวอย่างนี้ 58 รายการ ตรง 58/58) มีชีตสรุปตามหมวดพร้อมกราฟ</p>
+   <div class="tags"><span>Python</span><span>pdfplumber</span><span>Excel formulas</span></div>
+   <div class="links"><a class="live" href="sample-statement.pdf" target="_blank">ดู PDF ต้นฉบับ</a><a class="live" href="statement-clean.xlsx" download>ดาวน์โหลด Excel ผลลัพธ์</a></div></div></div>
+
+  <div class="item"><img src="stock.jpg" alt="ระบบสต๊อก 3 สาขา" loading="lazy"><div class="body">
+   <h3>ระบบสต๊อก 3 สาขา + แจ้งเตือนของใกล้หมด</h3>
+   <p>บันทึกรับเข้า/เบิกใช้แบบเลือกจากรายการ คำนวณคงเหลือแยกสาขา ไฮไลต์ตัวที่ถึงจุดสั่งซื้อ บอกจำนวนที่ควรสั่ง มีแดชบอร์ดสรุปมูลค่า และสคริปต์ส่งแจ้งเตือนเข้า Telegram ทุกเช้า ใช้ได้ทั้ง Excel และ Google Sheets</p>
+   <div class="tags"><span>Google Sheets</span><span>Apps Script</span><span>Dashboard</span></div>
+   <div class="links"><a class="live" href="stock-3-branches.xlsx" download>ดาวน์โหลดไฟล์ตัวอย่าง</a></div></div></div>
 
   <div class="item"><div class="mock"><pre style="margin:0;white-space:pre-wrap">jupyter notebook · 300 students
 Linear Regression   R² 0.743   MAE 4.83

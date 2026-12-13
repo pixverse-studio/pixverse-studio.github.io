@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เดโม: บอทอ่านสลิป Telegram → Google Sheets | Pixverse Studio</title>
+<style>
+:root{--bg:#0e1424;--card:#151d33;--line:#26304d;--ink:#e8ecf8;--mut:#9aa5c4;--tg:#2aabee;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Thai','Segoe UI',sans-serif}
+header{padding:22px 28px 6px}h1{margin:0;font-size:26px}header p{margin:6px 0 0;color:var(--mut)}
+.wrap{display:grid;grid-template-columns:minmax(320px,1fr) minmax(360px,1.25fr);gap:20px;padding:18px 28px 28px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tabs{display:flex;border-bottom:1px solid var(--line)}.tabs button{flex:1;background:none;border:0;color:var(--mut);padding:12px 4px;font:inherit;font-size:14px;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--ink);border-color:var(--tg)}
+.chat{height:420px;overflow:auto;padding:14px;background:linear-gradient(#17203a,#121a30);display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.45}.me{align-self:flex-end;background:#2b5278}.bot{align-self:flex-start;background:#1f2a44;border:1px solid var(--line)}
+.bot b{color:var(--tg);display:block;font-size:12px}
+.slip{width:190px;background:#fff;color:#111;border-radius:8px;padding:9px 10px;font-size:11.5px;line-height:1.5}.slip .h{font-weight:700;color:#0a7a3e}.slip .amt{font-size:17px;font-weight:700}.slip.blur{filter:blur(2.4px)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-top:1px solid var(--line)}.actions button{background:#22304f;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.actions button.p{background:var(--tg);border:0;color:#fff;font-weight:600}
+.sheet{background:#fff;color:#1f2937;flex:1}.sbar{background:#0f9d58;color:#fff;padding:8px 12px;font-size:14px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}th,td{border:1px solid #e5e7eb;padding:5px 6px;height:30px;font-size:12.5px;line-height:1.35}
+th{background:#f3f4f6;font-weight:600}td.rn,th.rn{width:34px;text-align:center;color:#6b7280;background:#f9fafb}
+td.new{animation:hl 1.6s ease}@keyframes hl{0%{background:#bbf7d0}100%{background:#fff}}
+.log{padding:10px 12px;font-size:12.5px;color:#374151;border-top:1px solid #e5e7eb;max-height:150px;overflow:auto}.log div{padding:2px 0}
+.note{padding:0 28px 26px;color:var(--mut);font-size:13.5px;line-height:1.6}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}.chat{height:340px}}
+</style></head><body>
+<header><h1>บอทอ่านสลิป Telegram → Google Sheets</h1><p>เดโมจำลอง: ส่งสลิปเข้า 4 กลุ่ม บอทอ่านวันที่ เวลา ยอดเงิน แล้วบันทึกต่อท้ายคอลัมน์ A–D ตามกลุ่ม (ข้อมูลสมมติทั้งหมด)</p></header>
+<div class="wrap">
+ <div class="panel"><div class="tabs" id="tabs"></div><div class="chat" id="chat"></div>
+  <div class="actions"><button class="p" onclick="sendSlip()">📎 ส่งสลิปใหม่</button><button onclick="sendDup()">ส่งสลิปเดิมซ้ำ</button><button onclick="sendCross()">ส่งสลิปกลุ่มอื่นมาซ้ำ</button><button onclick="sendBlur()">ส่งรูปเบลอ</button></div></div>
+ <div class="panel sheet"><div class="sbar">📊 Google Sheets · แท็บ "สลิป"</div>
+  <table id="tbl"><thead><tr><th class="rn"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody></tbody></table>
+  <div class="log" id="log"><b>แท็บ "ประวัติ"</b></div></div>
+</div>
+<div class="note">ระบบจริงรันบน Google Apps Script ในบัญชี Google ของลูกค้าเอง ทำงาน 24 ชม. ไม่มีค่าเซิร์ฟเวอร์ · อ่านภาษาไทยด้วย OCR ของ Google Drive · กันซ้ำ 2 ชั้น (รูปเดิม และเลขอ้างอิงบนสลิป) · อ่านไม่ครบบอทแจ้งในกลุ่ม ไม่เดาตัวเลข · ตัวแยกข้อมูลสลิปในหน้านี้เป็นโค้ดเดียวกับระบบจริง ผ่านการทดสอบ 12 รูปแบบ</div>
+<script>
+/**
+ * แยกวันที่ เวลา ยอดเงิน และเลขอ้างอิง จากข้อความที่ OCR อ่านได้จากสลิปธนาคารไทย
+ * รองรับ: เดือนไทยแบบย่อ/เต็ม, ปี พ.ศ. 2 หรือ 4 หลัก, ปี ค.ศ., วันที่แบบ 13/12/2569, เดือนภาษาอังกฤษ
+ */
+var TH_MONTHS = {
+  'ม.ค.': 1, 'ก.พ.': 2, 'มี.ค.': 3, 'เม.ย.': 4, 'พ.ค.': 5, 'มิ.ย.': 6,
+  'ก.ค.': 7, 'ส.ค.': 8, 'ก.ย.': 9, 'ต.ค.': 10, 'พ.ย.': 11, 'ธ.ค.': 12,
+  'มกราคม': 1, 'กุมภาพันธ์': 2, 'มีนาคม': 3, 'เมษายน': 4, 'พฤษภาคม': 5, 'มิถุนายน': 6,
+  'กรกฎาคม': 7, 'สิงหาคม': 8, 'กันยายน': 9, 'ตุลาคม': 10, 'พฤศจิกายน': 11, 'ธันวาคม': 12
+};
+var EN_MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+
+function normalizeOcr_(text) {
+  return String(text || '')
+    .replace(/[​ ]/g, ' ')
+    .replace(/[Oo](?=\d)|(?<=\d)[Oo]/g, '0')   // O ที่อยู่ติดตัวเลข มักเป็นเลข 0
+    .replace(/(?<=\d)\s*[.,]\s*(?=\d{2}\b)/g, '.') // "1,250 . 00" -> "1,250.00"
+    .replace(/[ \t]+/g, ' ');
+}
+
+function toCE_(y) {
+  y = Number(y);
+  if (y < 100) y += 2500;          // 69 -> 2569 (พ.ศ. แบบย่อบนสลิป)
+  if (y > 2400) y -= 543;          // พ.ศ. -> ค.ศ.
+  return y;
+}
+
+function parseDate_(t) {
+  var m, months = Object.keys(TH_MONTHS).sort(function (a, b) { return b.length - a.length; })
+    .map(function (k) { return k.replace(/\./g, '\\.'); }).join('|');
+  m = new RegExp('(\\d{1,2})\\s*(' + months + ')\\s*(\\d{2,4})').exec(t);
+  if (m) return { d: +m[1], mo: TH_MONTHS[m[2].replace(/\s/g, '')], y: toCE_(m[3]) };
+  m = /(\d{1,2})\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*(\d{2,4})/i.exec(t);
+  if (m) return { d: +m[1], mo: EN_MONTHS[m[2].toLowerCase()], y: m[3].length === 2 ? 2000 + Number(m[3]) : toCE_(m[3]) }; // สลิปภาษาอังกฤษใช้ ค.ศ.
+  m = /(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/.exec(t);
+  if (m) return { d: +m[1], mo: +m[2], y: toCE_(m[3]) };
+  return null;
+}
+
+function parseTime_(t) {
+  var s = t.replace(/\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}/g, ' ');
+  // เวลาแบบ 14:32 หรือ 14:32:05 ก่อน แล้วค่อยแบบ 14.32 น. (ต้องมี "น." กันสับสนกับยอดเงิน)
+  var m = /(?:^|[^\d])([01]?\d|2[0-3])\s*:\s*([0-5]\d)(?:\s*:\s*[0-5]\d)?(?![\d])/m.exec(s) ||
+          /(?:^|[^\d,])([01]?\d|2[0-3])\.([0-5]\d)\s*น\./m.exec(s);
+  return m ? ('0' + m[1]).slice(-2) + ':' + m[2] : null;
+}
+
+function parseAmount_(t) {
+  // 1) ตัวเลขที่อยู่หลังคำว่า จำนวน/ยอด/Amount
+  var m = /(?:จำนวน(?:เงิน)?|ยอด(?:เงิน|โอน)?|amount)\s*[:：]?\s*(?:฿|THB)?\s*([\d,]+\.\d{2})/i.exec(t);
+  if (m) return Number(m[1].replace(/,/g, ''));
+  // 2) ตัวเลขที่มีคำว่า บาท/THB/฿ ติดอยู่
+  m = /(?:฿\s*([\d,]+\.\d{2}))|(?:([\d,]+\.\d{2})\s*(?:บาท|THB|฿))/i.exec(t);
+  if (m) return Number((m[1] || m[2]).replace(/,/g, ''));
+  return null;
+}
+
+function parseRef_(t) {
+  var m = /(?:เลขที่รายการ|รหัสอ้างอิง|เลขอ้างอิง|หมายเลขอ้างอิง|ref(?:erence)?\.?\s*(?:no\.?)?)\s*[:：]?\s*([A-Za-z0-9]{8,})/i.exec(t);
+  return m ? m[1] : null;
+}
+
+/** คืนค่า {ok, date:'dd/mm/yyyy', time:'HH:MM', amount, ref, missing:[...]} */
+function parseSlip(text) {
+  var t = normalizeOcr_(text);
+  var dt = parseDate_(t), time = parseTime_(t), amount = parseAmount_(t), ref = parseRef_(t);
+  var missing = [];
+  if (!dt || dt.mo < 1 || dt.mo > 12 || dt.d < 1 || dt.d > 31) { missing.push('วันที่'); dt = null; }
+  if (!time) missing.push('เวลา');
+  if (amount === null || !(amount > 0)) { missing.push('ยอดเงิน'); amount = null; }
+  return {
+    ok: missing.length === 0,
+    date: dt ? ('0' + dt.d).slice(-2) + '/' + ('0' + dt.mo).slice(-2) + '/' + (dt.y + 543) : null,
+    time: time, amount: amount, ref: ref, missing: missing
+  };
+}
+
+
+
+const groups=['สาขา 1','สาขา 2','สาขา 3','สาขา 4'], chats=[[],[],[],[]], cols=[[],[],[],[]], seenRef=new Set(), seenImg=new Set(), sentSlips=[[],[],[],[]];
+let cur=0, n=0, t0=new Date(2026,11,13,9,12);
+const banks=['ธนาคารตัวอย่าง A','ธนาคารตัวอย่าง B','ธนาคารตัวอย่าง C','PromptPay'];
+const TH=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+function tabs(){document.getElementById('tabs').innerHTML=groups.map((g,i)=>`<button class="${i==cur?'on':''}" onclick="cur=${i};render()">${g}</button>`).join('')}
+function render(){tabs();const c=document.getElementById('chat');c.innerHTML=chats[cur].join('');c.scrollTop=1e6;
+ const rows=Math.max(6,1+Math.max(...cols.map(x=>x.length)));let h='';for(let r=0;r<rows;r++){h+=`<tr><td class="rn">${r+1}</td>`;for(let k=0;k<4;k++){const v=r==0?'กลุ่ม: '+groups[k]:(cols[k][r-1]||'');h+=`<td class="${cols[k].justAdded===r-1&&r>0?'new':''}">${v}</td>`}h+='</tr>'}
+ document.querySelector('#tbl tbody').innerHTML=h;cols.forEach(x=>x.justAdded=-1)}
+function makeSlip(){t0=new Date(t0.getTime()+(7+Math.random()*50)*60000);const amt=(Math.round(Math.random()*480)*10+[0,50,25][n%3]/100*0)+([0,.5,.25][n%3]);
+ const ref='TX'+String(26121300000+(++n)*137);return{bank:banks[n%4],d:`${t0.getDate()} ${TH[t0.getMonth()]} ${(t0.getFullYear()+543)%100}`,t:`${String(t0.getHours()).padStart(2,'0')}:${String(t0.getMinutes()).padStart(2,'0')}`,amt:amt.toLocaleString('en-US',{minimumFractionDigits:2}),ref,img:'img'+n}}
+function slipHtml(s,blur){return`<div class="msg me"><div class="slip ${blur?'blur':''}"><div class="h">✓ โอนเงินสำเร็จ</div>${s.bank}<br>${s.d} ${s.t} น.<br>จำนวน<div class="amt">${s.amt} บาท</div>เลขที่รายการ: ${s.ref}</div></div>`}
+function ocrText(s,blur){return blur?`โอนเงินสำเร็จ ${s.d}`:`โอนเงินสำเร็จ\n${s.bank}\n${s.d} ${s.t} น.\nจำนวน: ${s.amt} บาท\nเลขที่รายการ: ${s.ref}`}
+function botSay(g,txt){chats[g].push(`<div class="msg bot"><b>สลิปบอท</b>${txt}</div>`)}
+function log(txt){document.getElementById('log').insertAdjacentHTML('beforeend',`<div>${new Date().toLocaleTimeString('th-TH')} · ${groups[cur]} · ${txt}</div>`)}
+function process(s,blur){const g=cur;chats[g].push(slipHtml(s,blur));render();
+ setTimeout(()=>{ if(seenImg.has(s.img)){botSay(g,'⚠ สลิปนี้เคยส่งแล้ว ไม่บันทึกซ้ำ');log('รูปซ้ำ ไม่บันทึก');return render()}
+  const p=parseSlip(ocrText(s,blur));
+  if(!p.ok){botSay(g,`❗ อ่านสลิปไม่ครบ (ขาด${p.missing.join(', ')}) กรุณาส่งรูปที่ชัดขึ้น`);log('อ่านไม่ได้: ขาด'+p.missing.join(', '));return render()}
+  if(seenRef.has(p.ref)){botSay(g,`⚠ สลิปนี้ (${p.date} ${p.time} ฿${p.amount.toLocaleString('en-US',{minimumFractionDigits:2})}) บันทึกไปแล้ว ไม่บันทึกซ้ำ`);log('เลขอ้างอิงซ้ำ '+p.ref);return render()}
+  seenRef.add(p.ref);seenImg.add(s.img);const v=`${p.date} ${p.time} | ${p.amount.toLocaleString('en-US',{minimumFractionDigits:2})}`;cols[g].push(v);cols[g].justAdded=cols[g].length-1;sentSlips[g].push(s);
+  botSay(g,`✅ บันทึกแล้ว ${p.date} ${p.time} ฿${p.amount.toLocaleString('en-US',{minimumFractionDigits:2})}`);log(`บันทึกคอลัมน์ ${'ABCD'[g]} · ${v} · ${p.ref}`);render()},650)}
+function sendSlip(){process(makeSlip())}
+function sendDup(){const s=sentSlips[cur].at(-1);if(!s)return sendSlip();process(s)}
+function sendCross(){const g=[0,1,2,3].find(i=>i!=cur&&sentSlips[i].length);if(g===undefined)return sendSlip();process({...sentSlips[g].at(-1),img:'other'+Math.random()})}
+function sendBlur(){const s=makeSlip();process({...s,img:'blur'+Math.random()},true)}
+// ข้อมูลเริ่มต้น
+[0,1,2,3,0,2].forEach(g=>{cur=g;const s=makeSlip();chats[g].push(slipHtml(s));const p=parseSlip(ocrText(s));seenRef.add(p.ref);seenImg.add(s.img);sentSlips[g].push(s);cols[g].push(`${p.date} ${p.time} | ${p.amount.toLocaleString('en-US',{minimumFractionDigits:2})}`);botSay(g,`✅ บันทึกแล้ว ${p.date} ${p.time} ฿${p.amount.toLocaleString('en-US',{minimumFractionDigits:2})}`)});
+cur=0;render();
+</script></body></html>

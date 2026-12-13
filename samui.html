@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo · Coral Bay Estates — Koh Samui | Pixverse Studio</title>
+<meta name="description" content="Demo website concept for a Koh Samui real estate developer: company site and villa project site. Fictional content.">
+<style>
+:root{--sand:#f6f1e9;--ink:#1d2a2e;--mut:#6b7774;--sea:#0f5c63;--sea2:#1b8a8f;--gold:#b38b4d;--line:#e3dbcd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--sand);color:var(--ink);font-family:'Inter','Segoe UI',system-ui,sans-serif;line-height:1.6}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond','Playfair Display',Georgia,serif;font-weight:500;letter-spacing:.2px}
+a{color:inherit}.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.demo{background:#111;color:#ddd;font-size:12.5px;text-align:center;padding:6px 10px}.demo b{color:#fff}
+nav{position:sticky;top:0;z-index:20;background:rgba(246,241,233,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:26px;height:66px}.logo{font-family:Georgia,serif;font-size:21px;letter-spacing:3px;text-decoration:none}.logo small{display:block;font-size:9.5px;letter-spacing:4px;color:var(--gold);margin-top:-4px}
+nav .links{margin-left:auto;display:flex;gap:22px;font-size:14px}nav .links a{text-decoration:none;color:var(--mut)}nav .links a.on,nav .links a:hover{color:var(--ink)}
+.switch{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;font-size:13px}.switch a{padding:7px 14px;text-decoration:none;color:var(--mut)}.switch a.on{background:var(--ink);color:#fff}
+.btn{display:inline-block;background:var(--sea);color:#fff;text-decoration:none;padding:13px 24px;border-radius:2px;font-size:14px;letter-spacing:1px;border:0;cursor:pointer;font-family:inherit}.btn.ghost{background:transparent;border:1px solid currentColor}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero svg.bg{position:absolute;inset:0;width:100%;height:100%}.hero .wrap{position:relative;padding-bottom:70px;width:100%}
+.hero .kick{letter-spacing:5px;font-size:12px;text-transform:uppercase;opacity:.9}.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.05;margin:10px 0 16px;max-width:780px}.hero p{max-width:560px;font-size:17px;opacity:.92}
+.hero .cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+section{padding:90px 0}.eyebrow{letter-spacing:4px;font-size:12px;text-transform:uppercase;color:var(--gold)}section h2{font-size:clamp(32px,4vw,46px);margin:6px 0 18px;line-height:1.15}
+.lead{font-size:18px;color:var(--mut);max-width:720px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.stat b{display:block;font-family:Georgia,serif;font-size:42px;color:var(--sea)}.stat span{color:var(--mut);font-size:14px}
+.card{background:#fff;border:1px solid var(--line)}.card .img{aspect-ratio:4/3;position:relative;overflow:hidden}.card .body{padding:18px 20px 22px}.card h3{font-size:26px;margin:0 0 4px}.card .meta{color:var(--mut);font-size:13.5px}
+.tag{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.92);color:var(--ink);font-size:11.5px;letter-spacing:1.5px;padding:5px 10px;text-transform:uppercase}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.team .p{text-align:center}.team .av{width:120px;height:120px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-family:Georgia,serif;font-size:34px;color:#fff}
+.quote{background:var(--ink);color:#fff}.quote blockquote{font-family:Georgia,serif;font-size:clamp(22px,2.6vw,32px);line-height:1.45;margin:0;max-width:860px}
+.tabs{display:flex;gap:6px;margin:16px 0 22px;flex-wrap:wrap}.tabs button{background:#fff;border:1px solid var(--line);padding:9px 16px;font:inherit;font-size:14px;cursor:pointer}.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plan{background:#fff;border:1px solid var(--line);padding:24px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.plan dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0}.plan dt{color:var(--mut)}.plan dd{margin:0;font-weight:600}
+table.price{width:100%;border-collapse:collapse;background:#fff;font-size:15px}table.price th,table.price td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left}table.price th{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);font-weight:500}
+.st{font-size:12px;padding:3px 10px;border-radius:99px}.st.av{background:#dcf2e7;color:#17663f}.st.rs{background:#fdf0d5;color:#8a5a00}.st.sd{background:#eee;color:#777}
+.cur{display:flex;gap:6px;font-size:13px}.cur button{border:1px solid var(--line);background:#fff;padding:4px 10px;cursor:pointer}.cur button.on{background:var(--ink);color:#fff}
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:10px}.gallery>div:first-child{grid-row:span 2}.gallery>div{position:relative;overflow:hidden;cursor:zoom-in}
+.map{background:#fff;border:1px solid var(--line);aspect-ratio:16/10;position:relative}
+form.lead{background:#fff;border:1px solid var(--line);padding:28px;display:grid;gap:12px}form.lead input,form.lead select,form.lead textarea{width:100%;padding:12px;border:1px solid var(--line);font:inherit;background:var(--sand)}
+.ok{display:none;background:#dcf2e7;color:#17663f;padding:12px;font-size:14px}
+.wa{position:fixed;right:20px;bottom:20px;background:#25d366;color:#fff;border-radius:99px;padding:12px 18px;font-size:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:30}
+footer{background:#152023;color:#b9c3c1;padding:50px 0 30px;font-size:14px}footer .grid3 b{color:#fff;display:block;margin-bottom:8px;font-weight:500}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;padding:30px}.lb.on{display:flex}.lb>div{width:min(1000px,95vw);aspect-ratio:16/10;position:relative}
+.page{display:none}.page.on{display:block}
+@media(max-width:900px){.grid3,.team{grid-template-columns:1fr 1fr}.grid2,.plan{grid-template-columns:1fr}nav .links{display:none}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:180px 140px 140px}.gallery>div:first-child{grid-column:span 2;grid-row:auto}}
+@media(max-width:560px){.grid3,.team{grid-template-columns:1fr}section{padding:64px 0}.wrap{padding:0 18px}.switch a{padding:6px 10px}table.price{font-size:13px}table.price th,table.price td{padding:10px 8px}}
+</style></head><body>
+<div class="demo"><b>Design concept · demo only</b> — company, project, people and prices are fictional. Built by Pixverse Studio.</div>
+<nav><div class="wrap"><a class="logo" href="#company">CORAL BAY<small>ESTATES · KOH SAMUI</small></a>
+ <div class="links" id="links"></div>
+ <div class="switch"><a href="#company" data-p="company">Company site</a><a href="#project" data-p="project">Project site</a></div></div></nav>
+
+<!-- ============ COMPANY WEBSITE ============ -->
+<div class="page" id="p-company">
+ <header class="hero"><svg class="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4c58f"/><stop offset=".45" stop-color="#e9a07a"/><stop offset=".62" stop-color="#2f7f86"/><stop offset="1" stop-color="#0d3d44"/></linearGradient></defs>
+  <rect width="1600" height="900" fill="url(#sky)"/><circle cx="1120" cy="470" r="90" fill="#ffe2b3" opacity=".9"/>
+  <path d="M0 560 Q400 520 800 555 T1600 545 V900 H0Z" fill="#14555c" opacity=".9"/><path d="M0 640 Q500 600 900 640 T1600 620 V900 H0Z" fill="#0e3f46"/>
+  <path d="M0 520 L260 430 L420 470 L640 400 L820 500 L0 560Z" fill="#245f58" opacity=".85"/>
+  <g stroke="#10302f" stroke-width="7" fill="none"><path d="M180 900 Q200 700 150 560"/><path d="M1380 900 Q1360 720 1420 600"/></g>
+  <g fill="#10302f"><path d="M150 560 q-80 -10 -130 40 q70 -20 130 -30z"/><path d="M150 560 q40 -70 120 -80 q-60 40 -110 90z"/><path d="M150 560 q90 0 140 50 q-80 -30 -140 -40z"/><path d="M1420 600 q-90 -20 -140 30 q80 -10 140 -20z"/><path d="M1420 600 q60 -60 140 -50 q-70 30 -130 60z"/></g>
+  <rect width="1600" height="900" fill="#000" opacity=".18"/></svg>
+  <div class="wrap"><div class="kick">Koh Samui · Since 2012</div><h1>Island homes, built with care.</h1>
+  <p>Coral Bay Estates designs and builds pool villas on Koh Samui for international buyers — from land and permits to handover and rental management.</p>
+  <div class="cta"><a class="btn" href="#project">View current project</a><a class="btn ghost" href="#c-contact">Talk to our team</a></div></div></header>
+
+ <section id="c-about"><div class="wrap grid2"><div><div class="eyebrow">About us</div><h2>A small team that answers the phone.</h2>
+  <p class="lead">We are a Samui-based developer with a team of architects, engineers and sales staff who live on the island. Every project is built by our own crew, and every buyer gets one contact person from first viewing to handover.</p></div>
+  <div class="grid3" style="grid-template-columns:1fr 1fr"><div class="stat"><b>14</b><span>years on Koh Samui</span></div><div class="stat"><b>6</b><span>completed projects</span></div><div class="stat"><b>120+</b><span>villas handed over</span></div><div class="stat"><b>21</b><span>buyer nationalities</span></div></div></div></section>
+
+ <section class="quote"><div class="wrap"><div class="eyebrow" style="color:#d8b77d">Our vision</div><blockquote>“To build homes that still feel right in twenty years — quiet, well made, and open to the sea.”</blockquote></div></section>
+
+ <section id="c-portfolio"><div class="wrap"><div class="eyebrow">Portfolio</div><h2>Completed &amp; current projects</h2>
+  <div class="grid3" id="portfolio"></div></div></section>
+
+ <section id="c-team" style="background:#fff"><div class="wrap"><div class="eyebrow">Team</div><h2>The people you will meet</h2>
+  <div class="team" id="team"></div></div></section>
+
+ <section id="c-contact"><div class="wrap grid2"><div><div class="eyebrow">Contact</div><h2>Visit our show villa in Bophut</h2>
+  <p class="lead">Open daily 10:00–18:00. Viewings in English, Thai, German and Russian. Video tours available for overseas buyers.</p>
+  <p>📍 Bophut, Koh Samui, Surat Thani 84320 (demo)<br>✉️ sales@coralbay.example · ☎ +66 00 000 0000</p></div>
+  <form class="lead" onsubmit="return sent(this)"><b class="serif" style="font-size:24px">Request information</b>
+   <input required placeholder="Full name"><input required type="email" placeholder="Email"><input placeholder="Phone / WhatsApp">
+   <select><option>I'm interested in…</option><option>Buying a villa</option><option>Investment & rental</option><option>Building on my land</option></select>
+   <textarea rows="3" placeholder="Message"></textarea><button class="btn">Send</button><div class="ok">Thank you — our team will reply within 24 hours. (Demo: nothing was sent.)</div></form></div></section>
+</div>
+
+<!-- ============ PROJECT WEBSITE ============ -->
+<div class="page" id="p-project">
+ <header class="hero" style="min-height:72vh"><svg class="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3d6"/><stop offset=".55" stop-color="#58aeb4"/><stop offset="1" stop-color="#1d6c72"/></linearGradient></defs>
+  <rect width="1600" height="900" fill="url(#s2)"/><path d="M0 600 Q800 560 1600 600 V900 H0Z" fill="#0f5c63"/>
+  <g transform="translate(560,60) scale(.82)"><rect x="380" y="380" width="840" height="230" fill="#f4efe6"/><rect x="340" y="350" width="920" height="34" fill="#2b3a3c"/><rect x="560" y="260" width="420" height="120" fill="#ece5d8"/><rect x="530" y="240" width="480" height="26" fill="#2b3a3c"/>
+  <g fill="#7fc6cb" opacity=".9"><rect x="420" y="420" width="150" height="150"/><rect x="600" y="420" width="150" height="150"/><rect x="850" y="420" width="150" height="150"/><rect x="1030" y="420" width="150" height="150"/><rect x="600" y="290" width="160" height="70"/><rect x="790" y="290" width="160" height="70"/></g>
+  <rect x="300" y="610" width="1000" height="60" fill="#3fb2bd"/><rect x="300" y="610" width="1000" height="8" fill="#fff" opacity=".6"/></g>
+  <defs><linearGradient id="lf" x1="0" x2="1"><stop offset="0" stop-color="#062b30" stop-opacity=".75"/><stop offset=".55" stop-color="#062b30" stop-opacity=".15"/><stop offset="1" stop-color="#062b30" stop-opacity="0"/></linearGradient></defs><rect width="1600" height="900" fill="url(#lf)"/></svg>
+  <div class="wrap"><div class="kick">Coral Bay Estates presents · Chaweng Noi</div><h1>The Lagoon Villas</h1>
+  <p>8 three- and four-bedroom pool villas, 400 m from Chaweng Noi beach. Freehold &amp; leasehold options. Completion Q4 2027.</p>
+  <div class="cta"><a class="btn" href="#v-price">See prices &amp; availability</a><a class="btn ghost" href="#v-contact">Book a viewing</a></div></div></header>
+
+ <section><div class="wrap"><div class="eyebrow">Gallery</div><h2>Light, wood, water</h2><div class="gallery" id="gallery"></div></div></section>
+
+ <section style="background:#fff"><div class="wrap"><div class="eyebrow">Villa types &amp; floor plans</div><h2>Choose your layout</h2>
+  <div class="tabs" id="ptabs"></div><div class="plan" id="plan"></div></div></section>
+
+ <section id="v-price"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px"><div><div class="eyebrow">Price list</div><h2 style="margin-bottom:6px">Availability</h2></div>
+  <div class="cur" id="cur"></div></div><p class="meta" style="color:var(--mut);margin-top:0">Prices include furniture package and 2 years of property management. Updated from the sales team's sheet.</p>
+  <table class="price"><thead><tr><th>Villa</th><th>Type</th><th>Land</th><th>Price</th><th>Status</th></tr></thead><tbody id="ptable"></tbody></table></div></section>
+
+ <section style="background:#fff"><div class="wrap grid2"><div><div class="eyebrow">Location</div><h2>Between the beach and the hills</h2>
+  <ul style="padding-left:18px;color:var(--mut)"><li>Chaweng Noi beach — 400 m · 2 min drive</li><li>Central Festival Samui — 9 min</li><li>Bangkok Hospital Samui — 12 min</li><li>Samui International Airport — 18 min</li></ul></div>
+  <div class="map"><svg viewBox="0 0 640 400" width="100%" height="100%"><rect width="640" height="400" fill="#e9efe9"/><path d="M640 0 V400 H470 Q430 300 480 200 Q520 100 470 0Z" fill="#9fd3d6"/>
+   <path d="M40 360 C160 300 220 260 300 230 S430 160 470 120" stroke="#fff" stroke-width="10" fill="none"/><path d="M40 360 C160 300 220 260 300 230 S430 160 470 120" stroke="#d9c9a8" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
+   <g font-family="Inter,sans-serif" font-size="13" fill="#38504f"><circle cx="420" cy="230" r="9" fill="#b38b4d"/><text x="300" y="262">The Lagoon Villas</text><circle cx="470" cy="210" r="5" fill="#0f5c63"/><text x="490" y="214">Chaweng Noi beach</text><circle cx="250" cy="250" r="5" fill="#0f5c63"/><text x="120" y="244">Central Festival</text><circle cx="120" cy="330" r="5" fill="#0f5c63"/><text x="60" y="320">Airport</text></g></svg></div></div></section>
+
+ <section id="v-contact"><div class="wrap grid2"><div><div class="eyebrow">Sales office</div><h2>Book a viewing or a video tour</h2><p class="lead">Talk directly with our sales team. We reply within one working day — or chat with us on WhatsApp now.</p></div>
+  <form class="lead" onsubmit="return sent(this)"><b class="serif" style="font-size:24px">Enquire about The Lagoon Villas</b>
+   <input required placeholder="Full name"><input required type="email" placeholder="Email"><input placeholder="Phone / WhatsApp"><select id="villaSel"></select>
+   <select><option>Viewing in person</option><option>Video tour</option><option>Send me the brochure</option></select><button class="btn">Send enquiry</button><div class="ok">Thank you — our sales team will contact you soon. (Demo: nothing was sent.)</div></form></div></section>
+</div>
+
+<footer><div class="wrap grid3"><div><b>Coral Bay Estates (demo)</b>Developer of pool villas on Koh Samui since 2012.</div><div><b>Sites</b><a href="#company">Company website</a><br><a href="#project">The Lagoon Villas</a></div><div><b>Built with</b>Easy-to-edit CMS · SEO-ready · EN/TH/DE/RU ready · Fast on mobile</div></div>
+ <div class="wrap" style="margin-top:28px;font-size:12px;opacity:.7">Concept by Pixverse Studio · All names, people, images and prices are fictional.</div></footer>
+<a class="wa" href="#v-contact">💬 WhatsApp sales</a>
+<div class="lb" id="lb" onclick="this.classList.remove('on')"><div id="lbImg"></div></div>
+
+<script>
+const art=(h,s,i)=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${h},55%,80%)"/><stop offset="1" stop-color="hsl(${h+10},45%,${s}%)"/></linearGradient></defs><rect width="400" height="300" fill="url(#g${i})"/><path d="M0 200 Q200 180 400 205 V300 H0Z" fill="hsl(${h+10},40%,30%)" opacity=".55"/><rect x="${70+i*7%60}" y="120" width="220" height="80" fill="#f4efe6"/><rect x="${60+i*7%60}" y="110" width="240" height="14" fill="#2b3a3c"/><rect x="${90+i*7%60}" y="140" width="60" height="50" fill="hsl(${h},50%,70%)"/><rect x="${170+i*7%60}" y="140" width="60" height="50" fill="hsl(${h},50%,70%)"/><rect x="${40+i*7%60}" y="205" width="280" height="22" fill="#3fb2bd"/></svg>`;
+const projects=[["The Lagoon Villas","Chaweng Noi · 8 pool villas","Selling now",190,40],["Palm Ridge","Bophut hills · 18 villas","Completed 2024",150,35],["Sea Breeze Residences","Maenam · 24 units","Completed 2022",200,45],["Coconut Grove","Lamai · 16 villas","Completed 2020",100,40],["Sunset Point","Lipa Noi · 8 villas","Completed 2018",20,45],["Bay View Homes","Bang Rak · 30 homes","Completed 2015",210,38]];
+portfolio.innerHTML=projects.map((p,i)=>`<div class="card"><div class="img">${art(p[3],p[4],i)}<span class="tag">${p[2]}</span></div><div class="body"><h3>${p[0]}</h3><div class="meta">${p[1]}</div>${i==0?'<p style="margin:10px 0 0"><a href="#project">Visit project site →</a></p>':''}</div></div>`).join('');
+const people=[["Anna K.","Managing Director","#0f5c63"],["Somchai P.","Head of Construction","#b38b4d"],["Lukas W.","Sales (EN/DE)","#1b8a8f"],["Olga M.","Sales (EN/RU)","#6d5a8a"]];
+team.innerHTML=people.map(p=>`<div class="p"><div class="av" style="background:${p[2]}">${p[0][0]}</div><b>${p[0]}</b><div class="meta" style="color:var(--mut);font-size:14px">${p[1]}</div></div>`).join('');
+gallery.innerHTML=[185,30,200,160,210].map((h,i)=>`<div onclick="lbImg.innerHTML=this.innerHTML;lb.classList.add('on')">${art(h,38+i*3,20+i)}</div>`).join('');
+const types={A:{n:"Type A · 3 bedrooms",bed:3,bath:3,land:"420 m²",built:"240 m²",pool:"4 × 9 m"},B:{n:"Type B · 4 bedrooms",bed:4,bath:4,land:"560 m²",built:"320 m²",pool:"5 × 12 m"}};
+function plan(k){const t=types[k];ptabs.innerHTML=Object.keys(types).map(x=>`<button class="${x==k?'on':''}" onclick="plan('${x}')">${types[x].n}</button>`).join('');
+ const r=k=='A'?3:4;plan_.innerHTML=`<svg viewBox="0 0 520 320" width="100%"><rect x="10" y="10" width="500" height="300" fill="#faf7f1" stroke="#1d2a2e" stroke-width="3"/>${Array.from({length:r},(_,i)=>`<rect x="${10+i*(500/r)}" y="10" width="${500/r}" height="120" fill="none" stroke="#1d2a2e" stroke-width="2"/><text x="${24+i*(500/r)}" y="40" font-size="13" font-family="Inter">Bedroom ${i+1}</text>`).join('')}<rect x="10" y="130" width="300" height="180" fill="none" stroke="#1d2a2e" stroke-width="2"/><text x="26" y="160" font-size="13" font-family="Inter">Living &amp; kitchen</text><rect x="330" y="180" width="160" height="110" fill="#9fd3d6" stroke="#0f5c63"/><text x="370" y="240" font-size="13" font-family="Inter">Pool ${t.pool}</text></svg>
+ <dl><dt>Bedrooms</dt><dd>${t.bed}</dd><dt>Bathrooms</dt><dd>${t.bath}</dd><dt>Land</dt><dd>${t.land}</dd><dt>Built area</dt><dd>${t.built}</dd><dt>Pool</dt><dd>${t.pool}</dd><dt>Brochure</dt><dd><a href="#v-contact">Request PDF plan →</a></dd></dl>`}
+const plan_=document.getElementById('plan');plan('A');
+const villas=[["V1","A","420 m²",18.9,"av"],["V2","A","430 m²",19.2,"sd"],["V3","B","560 m²",26.5,"rs"],["V4","A","415 m²",18.9,"av"],["V5","B","580 m²",27.4,"av"],["V6","A","440 m²",19.6,"sd"],["V7","B","600 m²",28.9,"av"],["V8","A","425 m²",19.1,"av"]];
+const rates={THB:1,USD:1/34.5,EUR:1/37.4};let cur='THB';
+function table(){document.getElementById('cur').innerHTML=Object.keys(rates).map(c=>`<button class="${c==cur?'on':''}" onclick="cur='${c}';table()">${c}</button>`).join('');
+ const st={av:'Available',rs:'Reserved',sd:'Sold'};
+ ptable.innerHTML=villas.map(v=>{const p=v[3]*1e6*rates[cur];const s=cur=='THB'?'฿'+(p/1e6).toFixed(1)+'M':(cur=='USD'?'$':'€')+Math.round(p/1000).toLocaleString()+'k';
+ return `<tr><td><b>${v[0]}</b></td><td>${types[v[1]].n.split(' · ')[1]}</td><td>${v[2]}</td><td>${v[4]=='sd'?'—':s}</td><td><span class="st ${v[4]}">${st[v[4]]}</span></td></tr>`}).join('');
+ villaSel.innerHTML='<option>Villa of interest</option>'+villas.filter(v=>v[4]!='sd').map(v=>`<option>${v[0]} · ${types[v[1]].n}</option>`).join('')}
+table();
+function sent(f){f.querySelector('.ok').style.display='block';f.querySelector('button').disabled=true;return false}
+const navs={company:[["#c-about","About"],["#c-portfolio","Portfolio"],["#c-team","Team"],["#c-contact","Contact"]],project:[["#v-price","Prices"],["#v-contact","Book a viewing"]]};
+function route(){const h=location.hash.slice(1);const p=h.startsWith('v-')||h=='project'?'project':'company';
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id=='p-'+p));document.querySelectorAll('.switch a').forEach(a=>a.classList.toggle('on',a.dataset.p==p));
+ links.innerHTML=navs[p].map(n=>`<a href="${n[0]}">${n[1]}</a>`).join('');document.title=(p=='company'?'Coral Bay Estates':'The Lagoon Villas')+' · Koh Samui (demo)';
+ if(h=='project'||h=='company')scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script></body></html>

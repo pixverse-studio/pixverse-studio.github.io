@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ท่ารถตัวอย่าง — ข้อมูลผู้โดยสารแบบเรียลไทม์ (เดโม)</title>
+<style>
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--brand:#0e7490;--ok:#16a34a;--warn:#d97706;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Thai","Sarabun","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--brand);color:#fff;padding:14px 0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:20px;margin:0;flex:1}
+.clock{font-variant-numeric:tabular-nums;font-size:20px;font-weight:700}
+.lang button{border:1px solid rgba(255,255,255,.6);background:none;color:#fff;padding:4px 10px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--brand)}
+.alert{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:10px 14px;margin:14px 0;display:flex;gap:10px;align-items:center}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.routes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.routes button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.routes button.on{color:#fff;border-color:transparent}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--muted);font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;color:#fff}
+.eta,td:last-child{white-space:nowrap}
+.eta{font-weight:700;font-variant-numeric:tabular-nums}
+.st-ok{color:var(--ok)}.st-warn{color:var(--warn)}.st-bad{color:var(--bad)}
+.seats{display:inline-flex;gap:2px;vertical-align:middle}
+.seats i{width:7px;height:12px;border-radius:2px;background:var(--line);display:inline-block}
+.seats i.f{background:var(--muted)}
+svg.map{width:100%;height:auto;display:block;background:#f8fafc;border-radius:10px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.info .card b{display:block;font-size:15px;margin-bottom:4px}
+.info .card p{margin:0;font-size:14px;color:var(--muted)}
+.fare td:last-child{text-align:right;font-weight:600}
+.trip{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.trip label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:4px;flex:1;min-width:140px}
+.trip select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px}
+.result{margin-top:10px;padding:10px 12px;background:#ecfeff;border-radius:10px;font-size:15px}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:20px 0 30px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.info{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.info{grid-template-columns:1fr}table{font-size:13px}th,td{padding:8px 3px}.seats i{width:4px}.top h1{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <h1 data-t="title">ท่ารถตัวอย่าง · ข้อมูลผู้โดยสาร</h1>
+ <span class="clock" id="clock">--:--:--</span>
+ <span class="lang"><button class="on" data-l="th">TH</button> <button data-l="en">EN</button></span>
+</div></header>
+
+<div class="wrap">
+ <div class="alert" id="alert">⚠️ <span id="alertText"></span></div>
+
+ <div class="grid">
+  <div class="card">
+   <h2>🕒 <span data-t="next">รถเที่ยวถัดไป</span></h2>
+   <div class="routes" id="routes"></div>
+   <table><thead><tr><th data-t="cRoute">สาย</th><th data-t="cTo">ปลายทาง</th><th data-t="cDep">ออก</th><th data-t="cIn">อีก</th><th data-t="cSeat">ที่นั่ง</th><th data-t="cStatus">สถานะ</th></tr></thead><tbody id="deps"></tbody></table>
+  </div>
+  <div class="card">
+   <h2>📍 <span data-t="live">ตำแหน่งรถตอนนี้ (GPS)</span></h2>
+   <svg class="map" id="map" viewBox="0 0 400 260" role="img" aria-label="route map"></svg>
+   <div class="legend"><span>● <span data-t="lgStop">ป้ายจอด</span></span><span>🚌 <span data-t="lgBus">รถที่กำลังวิ่ง</span></span><span id="routeName"></span></div>
+  </div>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <h2>🧭 <span data-t="plan">วางแผนเดินทาง</span></h2>
+   <div class="trip">
+    <label><span data-t="from">ขึ้นที่</span><select id="from"></select></label>
+    <label><span data-t="to">ลงที่</span><select id="to"></select></label>
+   </div>
+   <div class="result" id="tripRes"></div>
+  </div>
+  <div class="card">
+   <h2>💰 <span data-t="fares">ค่าโดยสาร</span></h2>
+   <table class="fare"><tbody id="fares"></tbody></table>
+  </div>
+ </div>
+
+ <div class="info">
+  <div class="card"><b>♿ <span data-t="i1t">ช่วยเหลือผู้สูงอายุ/วีลแชร์</span></b><p data-t="i1">แจ้งเจ้าหน้าที่ที่ช่อง 1 รถชานต่ำออกทุกชั่วโมง</p></div>
+  <div class="card"><b>🧳 <span data-t="i2t">ของหาย</span></b><p data-t="i2">โทร 0X-XXX-XXXX หรือแจ้งที่ห้องนายท่า เก็บไว้ 30 วัน</p></div>
+  <div class="card"><b>🚻 <span data-t="i3t">สิ่งอำนวยความสะดวก</span></b><p data-t="i3">ห้องน้ำ น้ำดื่มฟรี ที่ชาร์จมือถือ Wi-Fi ฟรี</p></div>
+  <div class="card"><b>📞 <span data-t="i4t">ติดต่อนายท่า</span></b><p data-t="i4">LINE @busstop-demo · 05:00–21:00 ทุกวัน</p></div>
+ </div>
+ <footer data-t="foot">เว็บตัวอย่าง ข้อมูลทั้งหมดเป็นการจำลอง · ออกแบบโดย Pixverse Studio</footer>
+</div>
+
+<script>
+const T={th:{title:"ท่ารถตัวอย่าง · ข้อมูลผู้โดยสาร",next:"รถเที่ยวถัดไป",cRoute:"สาย",cTo:"ปลายทาง",cDep:"ออก",cIn:"อีก",cSeat:"ที่นั่ง",cStatus:"สถานะ",live:"ตำแหน่งรถตอนนี้ (GPS)",lgStop:"ป้ายจอด",lgBus:"รถที่กำลังวิ่ง",plan:"วางแผนเดินทาง",from:"ขึ้นที่",to:"ลงที่",fares:"ค่าโดยสาร",i1t:"ช่วยเหลือผู้สูงอายุ/วีลแชร์",i1:"แจ้งเจ้าหน้าที่ที่ช่อง 1 รถชานต่ำออกทุกชั่วโมง",i2t:"ของหาย",i2:"โทร 0X-XXX-XXXX หรือแจ้งที่ห้องนายท่า เก็บไว้ 30 วัน",i3t:"สิ่งอำนวยความสะดวก",i3:"ห้องน้ำ น้ำดื่มฟรี ที่ชาร์จมือถือ Wi-Fi ฟรี",i4t:"ติดต่อนายท่า",i4:"LINE @busstop-demo · 05:00–21:00 ทุกวัน",foot:"เว็บตัวอย่าง ข้อมูลทั้งหมดเป็นการจำลอง · ออกแบบโดย Pixverse Studio",min:"นาที",now:"กำลังออก",onTime:"ตรงเวลา",late:"ช้า",full:"เต็ม",alert:"สาย 2 ล่าช้าประมาณ 10 นาที เนื่องจากฝนตกหนักช่วงตลาด",trip:(a,b,r,m,f)=>`นั่ง <b>สาย ${r}</b> จาก ${a} ถึง ${b} ใช้เวลาราว <b>${m} นาที</b> · ค่าโดยสาร <b>${f} บาท</b>`,same:"เลือกป้ายต้นทางและปลายทางที่ต่างกัน",noRoute:"ไม่มีสายตรง ต้องต่อรถที่ท่ารถ",baht:"บาท",fareStd:"ผู้ใหญ่",fareStu:"นักเรียน/นักศึกษา",fareOld:"ผู้สูงอายุ 60+",fareKid:"เด็กต่ำกว่า 120 ซม."},
+en:{title:"Sample Bus Terminal · Passenger info",next:"Next departures",cRoute:"Route",cTo:"To",cDep:"Departs",cIn:"In",cSeat:"Seats",cStatus:"Status",live:"Live bus positions (GPS)",lgStop:"Stop",lgBus:"Bus en route",plan:"Plan a trip",from:"From",to:"To",fares:"Fares",i1t:"Elderly / wheelchair help",i1:"Ask staff at bay 1. Low-floor bus every hour.",i2t:"Lost & found",i2:"Call 0X-XXX-XXXX or visit the office. Kept for 30 days.",i3t:"Facilities",i3:"Toilets, free water, phone charging, free Wi-Fi",i4t:"Contact the terminal",i4:"LINE @busstop-demo · 05:00–21:00 daily",foot:"Sample website — all data is simulated · Designed by Pixverse Studio",min:"min",now:"Boarding",onTime:"On time",late:"Late",full:"Full",alert:"Route 2 is running about 10 minutes late due to heavy rain near the market",trip:(a,b,r,m,f)=>`Take <b>route ${r}</b> from ${a} to ${b}: about <b>${m} min</b> · fare <b>${f} THB</b>`,same:"Pick two different stops",noRoute:"No direct route — change at the terminal",baht:"THB",fareStd:"Adult",fareStu:"Student",fareOld:"Senior 60+",fareKid:"Child under 120 cm"}};
+const STOPS={T:{th:"ท่ารถ",en:"Terminal",x:200,y:130},M:{th:"ตลาดเทศบาล",en:"Market",x:310,y:60},H:{th:"โรงพยาบาล",en:"Hospital",x:360,y:150},U:{th:"มหาวิทยาลัย",en:"University",x:80,y:50},S:{th:"สถานีรถไฟ",en:"Train station",x:60,y:200},B:{th:"ชายหาด",en:"Beach",x:250,y:235}};
+const ROUTES=[{id:"1",color:"#0e7490",th:"ท่ารถ–ตลาด–โรงพยาบาล",en:"Terminal–Market–Hospital",stops:["T","M","H"],every:15,mins:[0,12,22],fare:15,delay:0},
+ {id:"2",color:"#d97706",th:"ท่ารถ–มหาวิทยาลัย",en:"Terminal–University",stops:["T","U"],every:20,mins:[0,18],fare:12,delay:10},
+ {id:"3",color:"#7c3aed",th:"ท่ารถ–สถานีรถไฟ–ชายหาด",en:"Terminal–Station–Beach",stops:["T","S","B"],every:30,mins:[0,15,32],fare:20,delay:0}];
+let lang="th", sel=ROUTES[0].id;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const t=k=>T[lang][k];
+function now(){return new Date()}
+function pad(n){return String(n).padStart(2,"0")}
+function departures(){const n=now(),m=n.getHours()*60+n.getMinutes()+n.getSeconds()/60;const out=[];
+ ROUTES.forEach((r,ri)=>{let first=Math.ceil((m-2)/r.every)*r.every;for(let k=0;k<3;k++){const d=first+k*r.every;const seat=(Math.floor(d)*7+ri*3)%9;out.push({r,dep:d,in:d+r.delay-m,seat})}});
+ return out.filter(d=>d.in>-1).sort((a,b)=>a.in-b.in).slice(0,7)}
+function fmtT(min){min=((Math.round(min)%1440)+1440)%1440;return pad(Math.floor(min/60))+":"+pad(min%60)}
+function renderDeps(){$("#deps").innerHTML=departures().map(d=>{const late=d.r.delay>0;const full=d.seat>=8;const st=d.in<1?`<span class="st-ok">${t("now")}</span>`:late?`<span class="st-warn">${t("late")} ${d.r.delay} ${t("min")}</span>`:`<span class="st-ok">${t("onTime")}</span>`;
+ const seats=`<span class="seats">${Array.from({length:8},(_,i)=>`<i class="${i<d.seat?"f":""}"></i>`).join("")}</span>${full?` <span class="st-bad">${t("full")}</span>`:""}`;
+ return `<tr><td><span class="pill" style="background:${d.r.color}">${d.r.id}</span></td><td>${STOPS[d.r.stops[d.r.stops.length-1]][lang]}</td><td>${fmtT(d.dep)}</td><td class="eta">${d.in<1?"—":Math.ceil(d.in)+" "+t("min")}</td><td>${seats}</td><td>${st}</td></tr>`}).join("")}
+function renderRoutes(){$("#routes").innerHTML=ROUTES.map(r=>`<button data-r="${r.id}" class="${r.id===sel?"on":""}" style="${r.id===sel?`background:${r.color}`:""}">${t("cRoute")} ${r.id} · ${r[lang]}</button>`).join("");}
+function busPos(r){const n=now();const m=n.getHours()*60+n.getMinutes()+n.getSeconds()/60-r.delay;const total=r.mins[r.mins.length-1];const into=((m%r.every)+r.every)%r.every;const prog=Math.min(into/ Math.min(total,r.every-0.01),1);
+ const pts=r.stops.map(s=>STOPS[s]);const seg=prog*(pts.length-1);const i=Math.min(Math.floor(seg),pts.length-2);const f=seg-i;return {x:pts[i].x+(pts[i+1].x-pts[i].x)*f,y:pts[i].y+(pts[i+1].y-pts[i].y)*f}}
+function renderMap(){const r=ROUTES.find(x=>x.id===sel);let g=`<rect width="400" height="260" fill="#f8fafc"/><path d="M0 110 H400 M150 0 V260 M0 190 Q200 170 400 210" stroke="#e2e8f0" stroke-width="14" fill="none"/>`;
+ ROUTES.forEach(rr=>{const pts=rr.stops.map(s=>STOPS[s]);g+=`<polyline points="${pts.map(p=>p.x+","+p.y).join(" ")}" fill="none" stroke="${rr.color}" stroke-width="${rr.id===sel?6:3}" stroke-opacity="${rr.id===sel?1:.25}" stroke-linecap="round" stroke-linejoin="round"/>`});
+ Object.values(STOPS).forEach(s=>{g+=`<circle cx="${s.x}" cy="${s.y}" r="7" fill="#fff" stroke="#0f172a" stroke-width="2"/>`});
+ const p=busPos(r);g+=`<g transform="translate(${p.x-13},${p.y-11})"><rect width="26" height="20" rx="5" fill="${r.color}"/><rect x="4" y="4" width="18" height="7" rx="2" fill="#fff" opacity=".9"/><circle cx="7" cy="19" r="3" fill="#0f172a"/><circle cx="19" cy="19" r="3" fill="#0f172a"/></g>`;
+ Object.values(STOPS).forEach(s=>{g+=`<text x="${s.x}" y="${s.y-13}" font-size="12" text-anchor="middle" fill="#0f172a" stroke="#f8fafc" stroke-width="4" paint-order="stroke" font-family="inherit">${s[lang]}</text>`});
+ $("#map").innerHTML=g;$("#routeName").innerHTML=`<span class="pill" style="background:${r.color}">${t("cRoute")} ${r.id}</span>`}
+function fillTrip(){const opts=Object.entries(STOPS).map(([k,s])=>`<option value="${k}">${s[lang]}</option>`).join("");const f=$("#from").value||"T",to=$("#to").value||"H";$("#from").innerHTML=opts;$("#to").innerHTML=opts;$("#from").value=f;$("#to").value=to;trip()}
+function trip(){const a=$("#from").value,b=$("#to").value;if(a===b){$("#tripRes").textContent=t("same");return}
+ const r=ROUTES.find(r=>r.stops.includes(a)&&r.stops.includes(b));if(!r){$("#tripRes").textContent=t("noRoute");return}
+ const m=Math.abs(r.mins[r.stops.indexOf(b)]-r.mins[r.stops.indexOf(a)]);$("#tripRes").innerHTML=t("trip")(STOPS[a][lang],STOPS[b][lang],r.id,m,r.fare)}
+function renderFares(){$("#fares").innerHTML=ROUTES.map(r=>`<tr><td><span class="pill" style="background:${r.color}">${r.id}</span> ${r[lang]}</td><td>${r.fare} ${t("baht")}</td></tr>`).join("")+`<tr><td colspan="2" style="color:var(--muted);font-size:13px">${t("fareStu")} −20% · ${t("fareOld")} −50% · ${t("fareKid")} 0</td></tr>`}
+function tick(){const n=now();$("#clock").textContent=pad(n.getHours())+":"+pad(n.getMinutes())+":"+pad(n.getSeconds());renderDeps();renderMap()}
+function setLang(l){lang=l;document.documentElement.lang=l;$$("[data-t]").forEach(e=>{const v=T[l][e.dataset.t];if(typeof v==="string")e.textContent=v});$$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));$("#alertText").textContent=t("alert");renderRoutes();fillTrip();renderFares();tick()}
+$("#routes").onclick=e=>{const b=e.target.closest("button");if(!b)return;sel=b.dataset.r;renderRoutes();renderMap()};
+$$(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$("#from").onchange=trip;$("#to").onchange=trip;
+setLang("th");setInterval(tick,1000);
+</script>
+</body>
+</html>

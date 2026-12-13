@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixverse Studio — ผลงานเว็บไซต์ ระบบอัตโนมัติ และเกม Roblox</title>
+<meta name="description" content="Pixverse Studio รับทำเว็บไซต์ ระบบอัตโนมัติ Python/Google Sheets และสคริปต์เกม Roblox ทำตัวอย่างให้ดูก่อนเริ่มงาน">
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#0b1226;--bg2:#111a33;--card:#141f3d;--line:#24325a;--ink:#e8edf9;--muted:#9aa7c7;--a1:#38bdf8;--a2:#8b5cf6;--ok:#34d399}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans Thai","Sarabun","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:rgba(11,18,38,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:8px}
+nav .links{margin-left:auto;display:flex;gap:18px;font-size:15px}
+nav .links a{text-decoration:none;color:var(--muted)}
+nav .links a:hover{color:var(--ink)}
+.cta{background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;text-decoration:none;padding:9px 16px;border-radius:10px;font-weight:600;font-size:15px;white-space:nowrap}
+.hero{padding:70px 0 50px;background:radial-gradient(800px 380px at 80% 0%,rgba(139,92,246,.22),transparent),radial-gradient(700px 360px at 10% 10%,rgba(56,189,248,.16),transparent)}
+.hero h1{font-size:clamp(28px,4.6vw,46px);line-height:1.25;margin:0 0 14px}
+.grad{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:720px;margin:0 0 24px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.ghost{border:1px solid var(--line);text-decoration:none;padding:9px 16px;border-radius:10px;font-weight:600;font-size:15px}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;color:var(--muted);font-size:14px}
+.facts b{display:block;color:var(--ink);font-size:22px}
+section{padding:46px 0}
+h2{font-size:28px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 24px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.svc .ico{font-size:28px}
+.svc h3{margin:0;font-size:19px}
+.svc ul{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.svc .price{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:15px;color:var(--muted)}
+.svc .price b{color:var(--ok);font-size:20px}
+.work{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.item img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line);background:#fff}
+.item .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.item h3{margin:0;font-size:18px}
+.item p{margin:0;color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted)}
+.item .links{display:flex;gap:10px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.item .links a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:8px;border:1px solid var(--line)}
+.item .links a.live{background:linear-gradient(90deg,var(--a1),var(--a2));border:0;color:#fff}
+.mock{aspect-ratio:16/9;display:grid;place-items:center;border-bottom:1px solid var(--line);font-family:ui-monospace,Consolas,monospace;font-size:13px;padding:18px;background:#0a0f1f;color:#cbd5e1}
+.mock table{border-collapse:collapse;width:100%}
+.mock td,.mock th{border:1px solid #24325a;padding:5px 7px;text-align:left}
+.mock th{color:var(--a1)}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.games a{display:block;text-decoration:none;border-radius:10px;padding:10px 12px;background:linear-gradient(135deg,#1e3a8a,#6d28d9);font-family:"Noto Sans Thai","Segoe UI",Tahoma,sans-serif;font-size:14px;font-weight:600;color:#fff;min-height:60px}
+.games a small{display:block;font-weight:400;opacity:.8;margin-top:4px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.how div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(90deg,var(--a1),var(--a2));font-weight:700;margin-bottom:8px}
+.how b{display:block;margin-bottom:2px}
+.how span{color:var(--muted);font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.promise div{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--muted)}
+.promise b{color:var(--ink)}
+.contact{background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(139,92,246,.18));border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.contact h2{margin:0}
+footer{color:var(--muted);font-size:13px;padding:26px 0 40px;text-align:center}
+@media (max-width:900px){.services,.work,.how,.promise{grid-template-columns:1fr}nav .links{display:none}.games{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:520px){.games{grid-template-columns:1fr}.mock{aspect-ratio:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="brand" href="#top"><img src="logo.png" alt="Pixverse Studio logo">Pixverse Studio</a>
+ <div class="links"><a href="#services">บริการ</a><a href="#work">ผลงาน</a><a href="#how">ขั้นตอนทำงาน</a></div>
+ <a class="cta" href="https://fastwork.co/user/gwfbhxzc" target="_blank" rel="noopener">จ้างผ่าน Fastwork</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <h1>เว็บไซต์ · ระบบอัตโนมัติ · เกม Roblox<br><span class="grad">ทำตัวอย่างให้ดูก่อน แล้วค่อยตัดสินใจจ้าง</span></h1>
+ <p class="lead">Pixverse Studio รับทำงานสายโค้ดขนาดเล็กถึงกลาง สำหรับร้านค้า บริษัทเล็ก และครีเอเตอร์ เขียนเอง ทดสอบเองก่อนส่ง ทุกงานมีคู่มือภาษาไทย และจ่ายเงินผ่านระบบคุ้มครองของ Fastwork</p>
+ <div class="btns"><a class="cta" href="#work">ดูผลงานที่กดลองได้จริง</a><a class="ghost" href="#services">บริการและราคาเริ่มต้น</a></div>
+ <div class="facts">
+  <div><b>8+</b>ผลงานตัวอย่างที่ลองได้</div>
+  <div><b>7</b>เกม Roblox ที่เปิดให้เล่นแล้ว</div>
+  <div><b>ไทย / English</b>สื่อสารได้ทั้งสองภาษา</div>
+ </div>
+</div></header>
+
+<section id="services"><div class="wrap">
+ <h2>บริการ</h2>
+ <p class="sub">ราคาเริ่มต้นสำหรับงานขอบเขตเล็ก ราคาจริงประเมินตามรายละเอียดงาน และแจ้งก่อนเริ่มทุกครั้ง</p>
+ <div class="services">
+  <div class="svc"><div class="ico">🌐</div><h3>เว็บไซต์ธุรกิจ / Landing page</h3>
+   <ul><li>รองรับมือถือ 2 ภาษา ไทย/อังกฤษ</li><li>ระบบหลังบ้านที่แก้ข้อมูลเองได้</li><li>ฟอร์มติดต่อ ปุ่ม LINE / WhatsApp</li><li>SEO พื้นฐาน, Google Analytics</li></ul>
+   <div class="price">เริ่มต้น <b>฿2,500</b></div></div>
+  <div class="svc"><div class="ico">⚙️</div><h3>ระบบอัตโนมัติ & บอท</h3>
+   <ul><li>Google Sheets / Apps Script</li><li>บอท LINE / Telegram บันทึกข้อมูลลงชีต</li><li>สคริปต์ Python จัดการ Excel, CSV, PDF</li><li>ลดงานกรอกข้อมูลซ้ำๆ</li></ul>
+   <div class="price">เริ่มต้น <b>฿1,000</b></div></div>
+  <div class="svc"><div class="ico">🎮</div><h3>สคริปต์เกม Roblox (Luau)</h3>
+   <ul><li>ระบบเงิน ร้านค้า กาชา/สุ่ม</li><li>เซฟข้อมูลผู้เล่น (DataStore)</li><li>UI ใช้ได้ทั้งคอมและมือถือ</li><li>แก้บั๊ก และกันโกงฝั่งเซิร์ฟเวอร์</li></ul>
+   <div class="price">เริ่มต้น <b>฿1,500</b></div></div>
+ </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+ <h2>ผลงาน</h2>
+ <p class="sub">งานตัวอย่างที่ทำขึ้นเองเพื่อโชว์ฝีมือ ใช้ข้อมูลสมมติ กดเปิดลองใช้ได้จริงทุกชิ้นที่มีปุ่ม "ลองใช้"</p>
+ <div class="work">
+  <div class="item"><img src="realestate.jpg" alt="เว็บนายหน้าอสังหา" loading="lazy"><div class="body">
+   <h3>เว็บไซต์นายหน้าอสังหา 2 ภาษา</h3>
+   <p>ค้นหาทรัพย์ซื้อ/เช่า กรองตามประเภท ทำเล ราคา และขนาด หน้ารายละเอียดพร้อมแผนที่และวิดีโอ หลังบ้านลงประกาศใหม่ได้ในไม่กี่นาที และเก็บรายชื่อลูกค้าที่ติดต่อเข้ามา</p>
+   <div class="tags"><span>HTML/CSS/JS</span><span>Responsive</span><span>TH/EN</span><span>Lead capture</span></div>
+   <div class="links"><a class="live" href="realestate.html" target="_blank">ลองใช้</a></div></div></div>
+
+  <div class="item"><img src="busstop.jpg" alt="เว็บข้อมูลท่ารถ" loading="lazy"><div class="body">
+   <h3>เว็บข้อมูลผู้โดยสาร ท่ารถเมล์/สองแถว</h3>
+   <p>รถเที่ยวถัดไปพร้อมนับถอยหลัง แผนที่ตำแหน่งรถแบบสด ที่นั่งว่าง ประกาศรถล่าช้า วางแผนการเดินทาง และค่าโดยสาร</p>
+   <div class="tags"><span>UX/UI</span><span>Realtime UI</span><span>TH/EN</span></div>
+   <div class="links"><a class="live" href="busstop.html" target="_blank">ลองใช้</a></div></div></div>
+
+  <div class="item"><img src="lua.jpg" alt="กล่องข้อมูลศิลปิน MediaWiki" loading="lazy"><div class="body">
+   <h3>มอดูล Lua กล่องข้อมูลศิลปินสำหรับ MediaWiki</h3>
+   <p>แม่แบบเดียวใช้ได้ทั้งศิลปินเดี่ยวและวง รับชื่อช่องไทย/อังกฤษ แปลงวันเกิดเป็น พ.ศ. และคำนวณอายุอัตโนมัติ หน้าที่กรอกผิดเข้าหมวดหมู่ให้ตามแก้ ผ่านการทดสอบ 30 กรณี</p>
+   <div class="tags"><span>Lua / Scribunto</span><span>MediaWiki</span><span>TemplateStyles</span></div></div></div>
+
+  <div class="item"><div class="mock"><table><tr><th>ข้อมูลดิบ</th><th>หลังทำความสะอาด</th></tr><tr><td>&nbsp; jOHN &nbsp; smith </td><td>John Smith</td></tr><tr><td>John.Smith@Gmial.com</td><td>john.smith@gmail.com</td></tr><tr><td>081-234-5678</td><td>+66812345678</td></tr><tr><td>(ชื่อซ้ำ 3 แถว)</td><td>รวมเป็น 1 รายชื่อ</td></tr></table></div><div class="body">
+   <h3>Lead Cleaner: ล้างรายชื่อลูกค้าซ้ำใน CSV</h3>
+   <p>สคริปต์ Python จัดรูปแบบชื่อ อีเมล และเบอร์โทร รวมรายชื่อที่ซ้ำกัน แล้วออกรายงาน Excel ที่ไฮไลต์แถวที่มีปัญหา มีชุดทดสอบอัตโนมัติ</p>
+   <div class="tags"><span>Python</span><span>openpyxl</span><span>Data cleaning</span></div></div></div>
+
+  <div class="item"><img src="pdf-excel.jpg" alt="PDF to Excel" loading="lazy"><div class="body">
+   <h3>แปลง PDF เป็น Excel (statement, ใบแจ้งหนี้, ตาราง)</h3>
+   <p>ดึงตารางจาก PDF ทุกแถว คำนวณยอดคงเหลือซ้ำเพื่อจับข้อผิดพลาด แล้วส่งไฟล์ Excel ที่พร้อมใช้ พร้อมสคริปต์ที่นำไปใช้ซ้ำได้</p>
+   <div class="tags"><span>Python</span><span>pdfplumber</span><span>pandas</span></div></div></div>
+
+  <div class="item"><div class="mock"><pre style="margin:0;white-space:pre-wrap">jupyter notebook · 300 students
+Linear Regression   R² 0.743   MAE 4.83
+Random Forest       R² 0.792   MAE 4.44
+
+EDA 5 charts → train/test → compare → try it yourself</pre></div><div class="body">
+   <h3>Notebook สอน Machine Learning ทำนายคะแนนนักเรียน</h3>
+   <p>สอนมือใหม่ทีละขั้น ตั้งแต่สำรวจข้อมูล 5 กราฟ เทรน 2 โมเดล ไปจนถึงเทียบผล อธิบายเป็นภาษาง่าย รันได้จริงทุกเซลล์</p>
+   <div class="tags"><span>pandas</span><span>scikit-learn</span><span>Data analysis</span></div>
+   <div class="links"><a class="live" href="student-score.html" target="_blank">เปิดดู notebook</a></div></div></div>
+
+  <div class="item"><div class="mock"><table><tr><th>เผ่า</th><th>น้ำหนัก</th><th>ผลจริง 100,000 ครั้ง</th></tr><tr><td>Human</td><td>45</td><td>44.59%</td></tr><tr><td>FishMan</td><td>25</td><td>25.09%</td></tr><tr><td>Mink</td><td>20</td><td>19.84%</td></tr><tr><td>Lunarian</td><td>1</td><td>1.56% (รวม pity)</td></tr></table></div><div class="body">
+   <h3>ระบบร้านค้าและสุ่มเผ่าสำหรับเกม Roblox</h3>
+   <p>ระบบสุ่มแบบถ่วงน้ำหนักพร้อม pity, กล่องสุ่ม x10, ร้านรายวันที่ทุกเซิร์ฟเวอร์เห็นเหมือนกัน และเซฟข้อมูลแบบกันข้อมูลหาย ราคาและโอกาสสุ่มคิดฝั่งเซิร์ฟเวอร์ทั้งหมด</p>
+   <div class="tags"><span>Luau</span><span>DataStore</span><span>Rojo</span></div></div></div>
+
+  <div class="item"><div class="mock"><div class="games">
+   <a href="https://www.roblox.com/games/71439666506428" target="_blank" rel="noopener">Pixdefense RPG<small>Tower defense RPG</small></a>
+   <a href="https://www.roblox.com/games/129292957633395" target="_blank" rel="noopener">Feed A Pig<small>Casual simulator</small></a>
+   <a href="https://www.roblox.com/games/93549045822748" target="_blank" rel="noopener">Slingshot For Animals<small>Physics casual</small></a>
+   <a href="https://www.roblox.com/games/83303540421928" target="_blank" rel="noopener">Kinwild<small>Creature demo</small></a>
+   <a href="https://www.roblox.com/games/117532965341723" target="_blank" rel="noopener">Nightmare Run<small>Horror runner</small></a>
+   <a href="https://www.roblox.com/games/92705882580723" target="_blank" rel="noopener">Dino Racing<small>Racing simulator</small></a>
+  </div></div><div class="body">
+   <h3>เกม Roblox ที่ทำเองและเปิดให้เล่นแล้ว</h3>
+   <p>ออกแบบ เขียนสคริปต์ และเผยแพร่เองทั้งหมดในนาม Pixverse Studio ปัจจุบันเปิดให้เล่นแล้ว 7 เกม</p>
+   <div class="tags"><span>Roblox Studio</span><span>Luau</span><span>Game design</span></div>
+   <div class="links"><a class="live" href="https://www.roblox.com/games/71439666506428" target="_blank" rel="noopener">เล่น Pixdefense RPG</a></div></div></div>
+ </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <h2>ขั้นตอนทำงาน</h2>
+ <p class="sub">ให้คุณเห็นงานจริงก่อนตัดสินใจ ไม่ต้องเสี่ยงจ่ายเงินไปก่อนแล้วไม่ได้งาน</p>
+ <div class="how">
+  <div><b>คุยโจทย์</b><span>ส่งรายละเอียดหรือตัวอย่างที่ชอบมา แล้วสรุปขอบเขตงานกันให้ชัด</span></div>
+  <div><b>ดูตัวอย่างก่อน</b><span>ทำหน้าตัวอย่างให้ดูก่อน ถ้าไม่ตรงใจก็ปรับได้</span></div>
+  <div><b>จ้างผ่าน Fastwork</b><span>เงินพักไว้ที่ Fastwork จนกว่าคุณจะกดรับงาน</span></div>
+  <div><b>ส่งงาน + คู่มือ</b><span>ทดสอบครบก่อนส่ง พร้อมคู่มือภาษาไทยไว้ใช้งานเอง</span></div>
+ </div>
+ <div class="promise">
+  <div><b>แก้ไขได้ 2 รอบ</b> ในขอบเขตที่ตกลงกันไว้</div>
+  <div><b>ดูแลฟรี 30 วัน</b> หลังส่งงาน ถ้ามีบั๊กจากงานของเรา</div>
+  <div><b>บอกค่าใช้จ่ายรายปีชัดเจน</b> เช่น โดเมนและโฮสติ้ง ไม่มีค่าใช้จ่ายแอบแฝง</div>
+ </div>
+</div></section>
+
+<section><div class="wrap contact">
+ <div><h2>มีงานอยากให้ดู?</h2><p class="sub" style="margin:4px 0 0">ทักมาที่ Fastwork ส่งโจทย์มาได้เลย ผมจะประเมินขอบเขตและราคาให้ก่อนเริ่มงาน</p></div>
+ <a class="cta" href="https://fastwork.co/user/gwfbhxzc" target="_blank" rel="noopener">ทักผ่าน Fastwork</a>
+</div></section>
+
+<footer>© 2026 Pixverse Studio · ผลงานตัวอย่างใช้ข้อมูลสมมติทั้งหมด</footer>
+</body>
+</html>
